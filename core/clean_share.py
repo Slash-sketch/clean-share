@@ -24,8 +24,8 @@ __version__ = "0.1.0"
 __author__ = "Slash-sketch"
 
 DEFAULT_RULES = {
-    "version": "0.4.0",
-    "updated": "2026-11-17",
+    "version": "0.5.0",
+    "updated": "2026-11-29",
     "global_strip": [
         "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
         "utm_id", "utm_source_platform", "utm_creative_format", "utm_marketing_tactic",
@@ -77,6 +77,11 @@ DEFAULT_RULES = {
         {"id": "kickstarter", "hosts": ["kickstarter.com", "www.kickstarter.com"], "strip": ["ref"], "keep": [], "source": "https://help.kickstarter.com/en-us/articles/16236548-how-do-i-create-a-custom-referral-tag-and-track-referral-stats"},
         {"id": "substack", "hosts": ["substack.com", "www.substack.com", "open.substack.com"], "strip": ["r"], "keep": [], "source": "https://substack.com/"},
         {"id": "soundcloud", "hosts": ["soundcloud.com", "www.soundcloud.com", "m.soundcloud.com"], "strip": ["si"], "keep": [], "source": "https://soundcloud.com/"},
+        {"id": "bing-search", "hosts": ["bing.com", "www.bing.com"], "strip": ["cvid", "form", "qs", "pq", "sc", "sk", "sp", "qp"], "keep": ["q"], "source": "https://sendurl.to/tools/url-cleaner"},
+        {"id": "yahoo-search", "hosts": ["search.yahoo.com"], "strip": ["fr", "fr2"], "keep": ["p"], "source": "https://search.yahoo.com/"},
+        {"id": "lazada", "hosts": ["lazada.com", "lazada.sg", "lazada.com.my", "lazada.com.ph", "lazada.co.th", "lazada.co.id", "lazada.vn"], "strip": ["spm", "scm", "clickTrackInfo", "search", "pvid"], "keep": ["q"], "source": "https://www.lazada.com/"},
+        {"id": "mercado-libre", "hosts": ["mercadolibre.com", "mercadolibre.com.ar", "mercadolibre.com.mx", "mercadolibre.com.co", "mercadolibre.com.pe", "mercadolibre.com.uy", "mercadolibre.com.ve", "mercadolibre.com.ec", "mercadolibre.cl", "mercadolivre.com.br"], "strip": ["matt_tool", "matt_word", "matt_source", "matt_campaign_id", "matt_ad_group_id", "matt_match_type", "matt_network", "matt_device", "matt_creative", "matt_keyword", "matt_ad_position", "matt_ad_type", "matt_merchant_id", "matt_product_id", "matt_product_partition_id", "matt_target_id"], "keep": [], "source": "https://www.mercadolibre.com.mx/ayuda/32818"},
+        {"id": "fiverr", "hosts": ["fiverr.com", "www.fiverr.com"], "strip": ["context_referrer", "ref_ctx_id", "source", "pos"], "keep": [], "source": "https://www.fiverr.com/"},
     ],
 }
 
