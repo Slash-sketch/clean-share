@@ -1,6 +1,6 @@
 # Providers
 
-Every provider rule in Clean-share, generated from `data/rules.json` (rules version 0.4.0, updated 2026-11-17). If this table and `rules.json` ever disagree, `rules.json` wins — regenerate this file from it.
+Every provider rule in Clean-share, generated from `data/rules.json` (rules version 0.5.0, updated 2026-11-29). If this table and `rules.json` ever disagree, `rules.json` wins — regenerate this file from it.
 
 Matching is by host suffix: a rule for `example.com` also matches `www.example.com` and any other subdomain. Unknown parameters are always kept; see the signed-URL guard below.
 
@@ -58,6 +58,11 @@ If a URL carries any of `sig`, `signature`, `hmac`, `token`, `expires`, `policy`
 | **kickstarter** | `kickstarter.com`, `www.kickstarter.com` | `ref` | — | [https://help.kickstarter.com/en-us/articles/16236548-how-do-i-create-a-custom-referral-tag-and-track-referral-stats](https://help.kickstarter.com/en-us/articles/16236548-how-do-i-create-a-custom-referral-tag-and-track-referral-stats) |
 | **substack** | `substack.com`, `www.substack.com`, `open.substack.com` | `r` | — | [https://substack.com/](https://substack.com/) |
 | **soundcloud** | `soundcloud.com`, `www.soundcloud.com`, `m.soundcloud.com` | `si` | — | [https://soundcloud.com/](https://soundcloud.com/) |
+| **bing-search** | `bing.com`, `www.bing.com` | `cvid`, `form`, `qs`, `pq`, `sc`, `sk`, `sp`, `qp` | `q` | [https://sendurl.to/tools/url-cleaner](https://sendurl.to/tools/url-cleaner) |
+| **yahoo-search** | `search.yahoo.com` | `fr`, `fr2` | `p` | [https://search.yahoo.com/](https://search.yahoo.com/) |
+| **lazada** | `lazada.com`, `lazada.sg`, `lazada.com.my`, `lazada.com.ph`, `lazada.co.th`, `lazada.co.id`, `lazada.vn` | `spm`, `scm`, `clickTrackInfo`, `search`, `pvid` | `q` | [https://www.lazada.com/](https://www.lazada.com/) |
+| **mercado-libre** | `mercadolibre.com`, `mercadolibre.com.ar`, `mercadolibre.com.mx`, `mercadolibre.com.co`, `mercadolibre.com.pe`, `mercadolibre.com.uy`, `mercadolibre.com.ve`, `mercadolibre.com.ec`, `mercadolibre.cl`, `mercadolivre.com.br` | `matt_tool`, `matt_word`, `matt_source`, `matt_campaign_id`, `matt_ad_group_id`, `matt_match_type`, `matt_network`, `matt_device`, `matt_creative`, `matt_keyword`, `matt_ad_position`, `matt_ad_type`, `matt_merchant_id`, `matt_product_id`, `matt_product_partition_id`, `matt_target_id` |  —  | [https://www.mercadolibre.com.mx/ayuda/32818](https://www.mercadolibre.com.mx/ayuda/32818) |
+| **fiverr** | `fiverr.com`, `www.fiverr.com` | `context_referrer`, `ref_ctx_id`, `source`, `pos` |  —  | [https://www.fiverr.com/](https://www.fiverr.com/) |
 
 ## Deliberate keeps (things we refuse to strip)
 
@@ -68,6 +73,8 @@ If a URL carries any of `sig`, `signature`, `hmac`, `token`, `expires`, `policy`
 - **Booking.com** — `checkin`, `checkout`, `dest_id`, `dest_type`, `group_adults`, `group_children`, `no_rooms` stay (the search itself).
 - **Zoom was left out on purpose** — its `zak` parameter is an auth token; stripping it would break host links.
 - **SoundCloud** — only `si` (the share id) is stripped; the track is in the path.
+- **Fiverr** — `pckg_id` stays (the package the buyer picked); **Mercado Libre** — `pdp_filters` stays (the item itself).
+- **Yahoo** — only `fr`/`fr2` are stripped; the `;_ylt=...` chunk in the path is left alone (it is not a query parameter).
 - **Kickstarter** — only `ref` (the referral tag) is stripped. A link that also carries `token` is left untouched by the signed-URL guard.
 
 ## How to add one
