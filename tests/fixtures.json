@@ -1,6 +1,6 @@
 {
  "version": "0.2.0",
- "count": 162,
+ "count": 172,
  "fixtures": [
   {
    "input": "https://example.com/page?utm_source=x&id=7",
@@ -1738,6 +1738,130 @@
    ],
    "kept": [],
    "note": "soundcloud: strip si share id"
+  },
+  {
+   "input": "https://www.bing.com/search?q=google&qs=n&form=QBLH&cvid=97312abc",
+   "expected_url": "https://www.bing.com/search?q=google",
+   "removed": [
+    "qs",
+    "form",
+    "cvid"
+   ],
+   "kept": [
+    "q"
+   ],
+   "note": "bing-search: keep q, strip qs/form/cvid"
+  },
+  {
+   "input": "https://www.bing.com/search?q=clean+share&form=QBLH&pq=clean&sc=10-5&sk=&sp=-1",
+   "expected_url": "https://www.bing.com/search?q=clean+share",
+   "removed": [
+    "form",
+    "pq",
+    "sc",
+    "sk",
+    "sp"
+   ],
+   "kept": [
+    "q"
+   ],
+   "note": "bing-search: strip form/pq/sc/sk/sp session params"
+  },
+  {
+   "input": "https://search.yahoo.com/search?p=test&fr=sfp&fr2=sb-top-search",
+   "expected_url": "https://search.yahoo.com/search?p=test",
+   "removed": [
+    "fr",
+    "fr2"
+   ],
+   "kept": [
+    "p"
+   ],
+   "note": "yahoo-search: keep p, strip fr/fr2 source tags"
+  },
+  {
+   "input": "https://us.search.yahoo.com/search?p=thesaurus&fr2=sb-top-us.search&fr=yhs-invalid",
+   "expected_url": "https://us.search.yahoo.com/search?p=thesaurus",
+   "removed": [
+    "fr2",
+    "fr"
+   ],
+   "kept": [
+    "p"
+   ],
+   "note": "yahoo-search: strip fr2/fr on a regional host"
+  },
+  {
+   "input": "https://www.lazada.sg/products/wireless-earbuds-i1241736041-s5077956793.html?spm=a1zawe.24863640.table_online_product.33.59d24edfOsMO66",
+   "expected_url": "https://www.lazada.sg/products/wireless-earbuds-i1241736041-s5077956793.html",
+   "removed": [
+    "spm"
+   ],
+   "kept": [],
+   "note": "lazada: strip spm position code"
+  },
+  {
+   "input": "https://www.lazada.com.my/products/black-lace-top-i4139226162-s23474268382.html?search=pdp_same_store&scm=1007.16389.286994.0&clickTrackInfo=c10992af-be27-4355-b95f-d6a005b50dbf&pvid=684626a8-ba47-4392-a10c-ce260d7950eb&spm=a211g0.pdp.middle_recommend.1",
+   "expected_url": "https://www.lazada.com.my/products/black-lace-top-i4139226162-s23474268382.html",
+   "removed": [
+    "search",
+    "scm",
+    "clicktrackinfo",
+    "pvid",
+    "spm"
+   ],
+   "kept": [],
+   "note": "lazada: strip search/scm/clickTrackInfo/pvid/spm"
+  },
+  {
+   "input": "https://www.mercadolibre.com.ar/p/MLA75870336?matt_tool=89488245&pdp_filters=item_id:MLA1998969425",
+   "expected_url": "https://www.mercadolibre.com.ar/p/MLA75870336?pdp_filters=item_id:MLA1998969425",
+   "removed": [
+    "matt_tool"
+   ],
+   "kept": [
+    "pdp_filters"
+   ],
+   "note": "mercado-libre: strip matt_tool affiliate tag, keep pdp_filters (item identity)"
+  },
+  {
+   "input": "https://articulo.mercadolibre.com.mx/MLM-3760581596-vasos-magicos-cambian-de-color-con-tapa-y-popote-710ml-16pzs-_JM?matt_tool=17030900&matt_source=google&matt_campaign_id=14302215510&matt_word=&matt_network=g",
+   "expected_url": "https://articulo.mercadolibre.com.mx/MLM-3760581596-vasos-magicos-cambian-de-color-con-tapa-y-popote-710ml-16pzs-_JM",
+   "removed": [
+    "matt_tool",
+    "matt_source",
+    "matt_campaign_id",
+    "matt_word",
+    "matt_network"
+   ],
+   "kept": [],
+   "note": "mercado-libre: strip matt_* ad-tracking family"
+  },
+  {
+   "input": "https://www.fiverr.com/janedoe/design-a-modern-minimalist-logo-for-your-brand?context_referrer=search_gigs&source=top-bar&ref_ctx_id=9f3a1b7c2d4e&pckg_id=1",
+   "expected_url": "https://www.fiverr.com/janedoe/design-a-modern-minimalist-logo-for-your-brand?pckg_id=1",
+   "removed": [
+    "context_referrer",
+    "source",
+    "ref_ctx_id"
+   ],
+   "kept": [
+    "pckg_id"
+   ],
+   "note": "fiverr: strip context_referrer/source/ref_ctx_id, keep pckg_id (package choice)"
+  },
+  {
+   "input": "https://www.fiverr.com/mehakalamgir/design-a-poster-or-double-sided-flyer-leaflet?context_referrer=user_page&ref_ctx_id=af01e89d-f361-4335-abe5-3b2b1ec3275e&pckg_id=1&pos=3",
+   "expected_url": "https://www.fiverr.com/mehakalamgir/design-a-poster-or-double-sided-flyer-leaflet?pckg_id=1",
+   "removed": [
+    "context_referrer",
+    "ref_ctx_id",
+    "pos"
+   ],
+   "kept": [
+    "pckg_id"
+   ],
+   "note": "fiverr: strip context_referrer/ref_ctx_id/pos, keep pckg_id"
   }
  ]
 }
